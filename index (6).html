@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صوت · حاسبة عزل الصوت STC — Eng Amer Karim</title>
+<meta name="description" content="حاسبة عزل صوت حقيقية: الكتلة السطحية للحيطة، العزل في ١٦ باند ترددي، تقييم STC بطريقة الكونتور، والسمك المطلوب لهدف معيّن. Eng Amer Karim">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="صوت · حاسبة عزل الصوت STC — Eng Amer Karim">
+<meta property="og:description" content="الكتلة والسمك والمادة — وإيه اللي هيسمعه اللي في الأوضة التانية.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Sawt/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#0c1014;--bg2:#121a21;--card:#16202a;--card2:#1b2833;--line:#273540;
+  --txt:#e9f0f4;--mut:#8fa3b0;--grn:#57c98b;--grn2:#8ff0b8;--amb:#f0b429;--red:#ef5b5b;--blu:#6aa9ff;
+  --r:16px;--sh:0 12px 30px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 560px at 72% -10%,#182530 0%,var(--bg) 55%) fixed;color:var(--txt);
+  font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.35;margin:0 0 .5em}
+a{color:var(--grn2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);background:rgba(12,16,20,.88);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.badge{border:1px solid var(--grn);color:var(--grn2);border-radius:999px;padding:1px 9px;font-size:.74rem;letter-spacing:.5px;font-weight:700}
+.nav ul{display:flex;gap:16px;list-style:none;margin:0;padding:0;font-size:.92rem;flex-wrap:wrap}
+.nav ul a{color:var(--mut)}.nav ul a:hover{color:var(--txt);text-decoration:none}
+.snd{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;cursor:pointer}
+.snd[aria-pressed="true"]{color:var(--grn2);border-color:var(--grn)}
+.hero{padding:36px 0 8px}
+.hero .inner{display:grid;grid-template-columns:1.02fr .98fr;gap:32px;align-items:center}
+.kicker{color:var(--grn2);font-size:.85rem;letter-spacing:.6px;margin-bottom:6px}
+h1{font-size:clamp(1.65rem,3.3vw,2.5rem)}
+.lead{color:var(--mut);font-size:1.01rem;max-width:52ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:4px 11px;font-size:.8rem}
+.scene{position:relative;height:330px;width:100%;max-width:470px;margin-inline:auto;border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(180deg,#16222c,#0e161c 70%);overflow:hidden;box-shadow:var(--sh)}
+.scene svg{display:block;width:100%;height:100%}
+.cap{position:absolute;top:10px;right:12px;text-align:right;font-size:.7rem;color:var(--mut);line-height:1.5;pointer-events:none}
+.cap b{display:block;color:#dbe9f1;font-size:.78rem}
+.sbadge{position:absolute;left:12px;top:12px;background:rgba(87,201,139,.14);border:1px solid rgba(87,201,139,.45);color:#9ff0c4;
+  border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700;direction:rtl}
+.sbadge.warn{background:rgba(239,91,91,.15);border-color:rgba(239,91,91,.5);color:#ffb4b4}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.calc{margin:24px 0 38px;padding:22px}
+.calc h2{font-size:1.2rem;margin-bottom:12px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.presets button{border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer;transition:.18s}
+.presets button:hover{border-color:var(--grn);color:var(--grn2)}
+.presets button.cmp{border-style:dashed;opacity:.8}
+.presets button.on{background:rgba(87,201,139,.15);border-color:var(--grn);color:var(--grn2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 22px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:.88rem;color:var(--mut)}
+.f .row{display:flex;align-items:center;gap:10px}
+.f input[type=number],.f select{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;width:100%}
+.f input[type=range]{width:100%;accent-color:var(--grn)}
+.f .val{min-width:92px;text-align:left;font-weight:700;color:var(--grn2);direction:ltr}
+.hint{font-size:.76rem;color:#728896}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px}
+.kpi .k{font-size:.77rem;color:var(--mut)}
+.kpi .v{font-size:1.2rem;font-weight:800;color:var(--grn2);margin-top:2px}
+.kpi .u{font-size:.74rem;color:var(--mut);font-weight:400}
+.kpi.hero-k{border-color:rgba(240,180,41,.55);background:rgba(240,180,41,.08)}
+.kpi.hero-k .v{color:var(--amb)}
+.note{margin-top:14px;border-right:3px solid var(--grn);background:rgba(87,201,139,.07);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.88rem;color:#cfe0e9}
+.note.warn{border-color:var(--red);background:rgba(239,91,91,.09);color:#ffc9c9}
+section.blk{padding:32px 0;border-top:1px solid var(--line)}
+section.blk h2{font-size:1.28rem}
+.muted{color:var(--mut)}
+table.dt{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}
+table.dt th,table.dt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.dt th{color:var(--mut);font-size:.8rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:11px}
+.steps li{counter-increment:s;position:relative;padding-right:44px;font-size:.93rem;color:#cfdde6}
+.steps li::before{content:counter(s);position:absolute;right:0;top:2px;width:28px;height:28px;border-radius:50%;background:rgba(87,201,139,.14);
+  border:1px solid var(--grn);color:var(--grn2);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--mut);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;margin-top:18px;font-size:.86rem;color:var(--mut)}
+.finner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+@media(max-width:900px){
+  .hero .inner{grid-template-columns:1fr;gap:20px}
+  .scene{height:310px;width:100%;max-width:430px;margin-inline:auto}
+  .cap{display:none}
+  .nav ul{display:none}
+  .grid{grid-template-columns:1fr}
+  .res{grid-template-columns:1fr 1fr}
+  .calc{padding:16px}
+}
+@media(max-width:420px){.res{grid-template-columns:1fr}}
+
+.scene .wv{animation:pulse 2.4s ease-out infinite}
+.scene .wv.b{animation-delay:.8s}.scene .wv.c{animation-delay:1.6s}
+@keyframes pulse{0%{opacity:.15;transform:scale(.92)}45%{opacity:.85}100%{opacity:0;transform:scale(1.12)}}
+.scene svg .wv{transform-origin:60px 150px}
+.chart{width:100%;height:auto;display:block;margin-top:10px}
+.chart text{font-size:9px;fill:#8fa3b0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">Eng Amer Karim</div>
+    <ul>
+      <li><a href="#calc">الحاسبة</a></li>
+      <li><a href="#bands">الباندات</a></li>
+      <li><a href="#method">طريقة الحساب</a></li>
+      <li><a href="#faq">أسئلة شائعة</a></li>
+    </ul>
+    <button class="snd" id="sndBtn" aria-pressed="false" type="button">الصوت: مقفول</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="inner">
+      <div>
+        <div class="kicker">صوتيات · عزل الضوضاء</div>
+        <h1>صوت — حاسبة عزل الصوت STC</h1>
+        <p class="lead">اختار مادة الحيطة وسُمكها، والحاسبة تطلع الكتلة السطحية بالكيلو جرام على المتر المربع، وتقيس العزل في ١٦ باند ترددي من ١٢٥ لـ ٤٠٠٠ هرتز، وتقيّم الحيطة بـ STC بطريقة الكونتور القياسية، وتقولك السمك اللي توصّل بيه لهدف معيّن.</p>
+        <div class="chips">
+          <span class="chip">الكتلة السطحية</span>
+          <span class="chip">١٦ باند ترددي</span>
+          <span class="chip">تقييم STC</span>
+          <span class="chip">السمك المطلوب</span>
+        </div>
+      </div>
+
+      <div class="scene" id="scene" aria-label="مقطع في أوضتين بينهم حيطة، الصوت بيتوهّن وهو بيعدّي">
+        <svg id="svg" viewBox="0 0 460 320" preserveAspectRatio="xMidYMid meet" role="img">
+          <defs>
+            <linearGradient id="gWall" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#4a6070"/><stop offset=".5" stop-color="#31434f"/><stop offset="1" stop-color="#425866"/>
+            </linearGradient>
+            <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="#2b3a44" stroke-width="2"/>
+            </pattern>
+            <linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#22313c"/><stop offset="1" stop-color="#16212a"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="460" height="320" fill="none"/>
+          <rect x="0" y="268" width="460" height="52" fill="url(#gFloor)"/>
+          <g id="gWaves"></g>
+          <g id="gWallG"></g>
+          <g id="gProps"></g>
+          <g id="gLabels"></g>
+        </svg>
+        <div class="cap"><b>مقطع أفقي</b>الرسم بمقياس تخطيطي</div>
+        <div class="sbadge" id="sbadge">—</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel calc" id="calc">
+    <h2>بيانات الحيطة</h2>
+    <div class="presets" id="presets">
+      <button type="button" data-p="brick12">طوب ١٢ سم</button>
+      <button type="button" data-p="block20">بلوك ٢٠ سم</button>
+      <button type="button" data-p="concrete20">خرسانة ٢٠ سم</button>
+      <button type="button" data-p="double">جبس مزدوج + طوب</button>
+      <button type="button" class="cmp" data-p="gypsum">للمقارنة: لوح جبس ١٢٫٥ مم</button>
+    </div>
+
+    <div class="grid">
+      <div class="f">
+        <label for="mat">مادة الطبقة الأولى</label>
+        <select id="mat">
+          <option value="brick">طوب طفلي — ١٨٠٠ كجم/م³</option>
+          <option value="concrete">خرسانة — ٢٤٠٠ كجم/م³</option>
+          <option value="block">بلوك أسمنتي مجوّف — ١٢٠٠ كجم/م³</option>
+          <option value="gypsum">جبس بورد — ٧٠٠ كجم/م³</option>
+          <option value="glass">زجاج — ٢٥٠٠ كجم/م³</option>
+          <option value="wood">خشب — ٦٠٠ كجم/م³</option>
+        </select>
+      </div>
+      <div class="f">
+        <label for="thk">سُمك الطبقة الأولى — مم</label>
+        <div class="row"><input type="range" id="thk" min="5" max="300" step="1" value="120"><input type="number" id="thkN" min="5" max="300" step="1" value="120"><span class="val" id="thkV">١٢٠</span></div>
+        <span class="hint">السمك بيحدد الكتلة السطحية، والكتلة هي اللي بتحدد العزل.</span>
+      </div>
+
+      <div class="f">
+        <label for="mat2">طبقة تانية ملزوقة (اختياري)</label>
+        <select id="mat2">
+          <option value="none">بدون</option>
+          <option value="gypsum">جبس بورد — ٧٠٠ كجم/م³</option>
+          <option value="brick">طوب طفلي — ١٨٠٠ كجم/م³</option>
+          <option value="concrete">خرسانة — ٢٤٠٠ كجم/م³</option>
+          <option value="wood">خشب — ٦٠٠ كجم/م³</option>
+        </select>
+      </div>
+      <div class="f">
+        <label for="thk2">سُمك الطبقة التانية — مم</label>
+        <div class="row"><input type="range" id="thk2" min="0" max="200" step="1" value="0"><input type="number" id="thk2N" min="0" max="200" step="1" value="0"><span class="val" id="thk2V">٠</span></div>
+        <span class="hint">الطبقات الملزوقة بتتجمع كتلتها، والكتلة الكلية هي اللي بتحسب.</span>
+      </div>
+
+      <div class="f">
+        <label for="target">هدف STC</label>
+        <div class="row"><input type="range" id="target" min="25" max="70" step="1" value="50"><input type="number" id="targetN" min="25" max="70" step="1" value="50"><span class="val" id="targetV">٥٠</span></div>
+        <span class="hint">الحاسبة تقولك السُمك المطلوب من نفس المادة للوصول للهدف.</span>
+      </div>
+      <div class="f">
+        <label for="src">مستوى الصوت في الأوضة المصدر — dB</label>
+        <div class="row"><input type="range" id="src" min="30" max="100" step="1" value="65"><input type="number" id="srcN" min="30" max="100" step="1" value="65"><span class="val" id="srcV">٦٥</span></div>
+        <span class="hint">كلام عادي ٦٥ dB · تلفزيون ٧٥ · موسيقى عالية ٩٠.</span>
+      </div>
+    </div>
+
+    <div class="res" id="res">
+      <div class="kpi hero-k"><div class="k">تقييم العزل STC نظري (قانون الكتلة)</div><div class="v" id="oStc">—</div><div class="k" id="oStcLab" style="color:#ffd08a;margin-top:2px">—</div></div>
+      <div class="kpi"><div class="k">العزل عند ٥٠٠ هرتز</div><div class="v" id="o500">—<span class="u"> dB</span></div></div>
+      <div class="kpi"><div class="k">الكتلة السطحية</div><div class="v" id="oMass">—<span class="u"> كجم/م²</span></div></div>
+      <div class="kpi"><div class="k">السُمك الكلي</div><div class="v" id="oThk">—<span class="u"> مم</span></div></div>
+      <div class="kpi"><div class="k">اللي هيوصل للأوضة التانية</div><div class="v" id="oLeak">—<span class="u"> dB</span></div></div>
+      <div class="kpi"><div class="k">السُمك المطلوب للهدف</div><div class="v" id="oNeed">—<span class="u"> مم</span></div></div>
+      <div class="kpi"><div class="k">أقل باند (أضعف تردد)</div><div class="v" id="oWeak">—<span class="u"> هرتز</span></div></div>
+      <div class="kpi"><div class="k">الحالة</div><div class="v" id="oState">—</div></div>
+    </div>
+    <div class="note" id="note">الحساب على نظرية الكتلة السائدة مع غاطسة التطابق (coincidence)، والطبقات الملزوقة بتتجمع كتلتها. ده تقدير تصميمي — القياس المعملي هو الفيصل.</div>
+  </section>
+
+  <section class="blk" id="bands">
+    <h2>العزل في كل باند ترددي</h2>
+    <p class="muted">العزل مش رقم واحد — بيختلف مع التردد. الحيطة السميكة بتعزل الغلابة (الترددات العالية) أحسن من الدبدبة (الترددات المنخفضة)، وده اللي بيخلي جارك يسمع «دبدبة» الكلام مش حروفه.</p>
+    <div class="panel" style="padding:14px">
+      <svg class="chart" id="chart" viewBox="0 0 720 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="مخطط العزل في ١٦ باند ترددي"></svg>
+    </div>
+    <div class="panel" style="padding:6px 14px 14px;margin-top:12px">
+      <table class="dt" id="bandsTbl">
+        <thead><tr><th>الباند (هرتز)</th><th>العزل (dB)</th><th>كونتور STC</th><th>النقص</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="blk" id="method">
+    <h2>إزاي بنحسب</h2>
+    <ol class="steps">
+      <li><b>الكتلة السطحية:</b> كتلة المتر المربع = كثافة المادة × السُمك. طوب ١٨٠٠ كجم/م³ بسُمك ١٢٠ مم = ٢١٦ كجم/م².</li>
+      <li><b>قانون الكتلة:</b> العزل عند أي تردد = ٢٠ × لوغاريتم الكتلة × التردد − ٤٧ dB. كل ما الكتلة أو التردد يزيد، العزل يزيد ٦ dB لكل مضاعفة.</li>
+      <li><b>غاطسة التطابق:</b> عند تردد التطابق (بيتحدد من سرعة الصوت في المادة وسُمكها) الحيطة بتفقد جزء من عزلتها، فبنخصمها في الباند القريب من التردد ده.</li>
+      <li><b>تقييم STC:</b> بنقارن منحنى العزل بكونتور مرجعي قياسي، وبننزّله درجة درجة لحد ما مجموع النقص ما يعديش ٣٢ dB وأكبر نقص ما يعديش ٨ dB. قيمة الكونتور عند ٥٠٠ هرتز هي STC.</li>
+      <li><b>السمك المطلوب:</b> بحث رقمي على السُمك لحد ما STC يوصل للهدف اللي انت كتبته.</li>
+      <li><b>المعايرة مع القياس المعملي:</b> قارنّا الموديل بجدول Brick Industry Association (Technical Note 5A، قياسات Riverbank): حيطة طوب صلد ٤ بوصة STC ٤٥، ٨ بوصة STC ٥٢، ١٢ بوصة STC ٥٩. الموديل عندنا بيطلع ٥٣ و٦١ و٦٦ — يعني أعلى بفرق ثابت ٧–٩ dB. فبنعرض الرقم النظري، والمتوقع معمليًا = النظري − ٨ dB (مدى ٧–٩)، والمعايرة على طوب طيني — تقديري للمواد التانية.</li>
+    </ol>
+  </section>
+
+  <section class="blk" id="faq">
+    <h2>أسئلة شائعة</h2>
+    <details><summary>ليه STC مش بيحكي كل حكاية الضوضاء؟</summary><p>STC بيقيس من ١٢٥ لـ ٤٠٠٠ هرتز، فمش بيغطي الدبدبة العميقة تحت ١٠٠ هرتز (زي مضخات وأجهزة). لو مصدرك دبدبة، استخدم قياس C أو Ln,w للأرضيات.</p></details>
+    <details><summary>أزوّد السُمك ولا أعمل حيطة مزدوجة؟</summary><p>الحيطة المزدوجة بفراغ هوائي بتعزل أكتر بكتير من نفس الكتلة ملزوقة، لأن الفراغ بيكسر مسار الاهتزاز. الحاسبة هنا للطبقات الملزوقة؛ الفراغ بيتحسب بنماذج تانية.</p></details>
+    <details><summary>ليه STC المحسوب أعلى من اللي في الكتالوج؟</summary><p>لأن الحساب نظري على الحيطة لوحدها بقانون الكتلة، والقياس المعملي بيشمل التطابق والانتقال عبر الأرضيات والحوائط المجاورة (flanking). قارنّا الموديل بجدول Brick Industry Association لحيطان الطوب الصلد: الفرق ثابت ٧–٩ dB، فبنعرض «STC نظري» ومعاه «المتوقع معمليًا» = النظري − ٨.</p></details>
+    <details><summary>يعني الحيطة ١٢ سم طوب كفاية لأوضة نوم؟</summary><p>الرقم المحسوب بيقول عزل قوي، لكن الأبواب والشبابيك هي اللي بتبوّظ العزل. عزل الباب زي عزل الحيطة أو أقل بكتير، فبتبقى أضعف نقطة في الأوضة.</p></details>
+    <details><summary>إيه أحسن سمك للجبس بورد؟</summary><p>لوح واحد ١٢٫٥ مم لوحده ضعيف. الفرق مش في السمك لوحده — الفرق في الكتلة الكلية والفراغ. لوحين على قوائم بفراغ = عزل أعلى بكتير من تلات لواح ملزوقة.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap finner">
+    <div>Eng Amer Karim — حاسبة عزل الصوت STC</div>
+    <div>
+      <a href="https://eng-amer-karim.vercel.app/">الموقع</a> ·
+      <a href="https://cv-amer.vercel.app/">السيرة الذاتية</a> ·
+      <a href="https://github.com/amerkarimhm">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+var BANDS=[125,160,200,250,315,400,500,630,800,1000,1250,1600,2000,2500,3150,4000];
+var CONT=[33,36,39,42,45,48,51,52,53,54,55,56,56,56,56,56];
+var MAT={
+  brick:{rho:1800,cl:3000,name:"طوب طفلي"},
+  concrete:{rho:2400,cl:3500,name:"خرسانة"},
+  block:{rho:1200,cl:2200,name:"بلوك خفيف"},
+  gypsum:{rho:700,cl:2000,name:"جبس بورد"},
+  glass:{rho:2500,cl:5000,name:"زجاج"},
+  wood:{rho:600,cl:1500,name:"خشب"}
+};
+var LAT="0123456789";var AR="٠١٢٣٤٥٦٧٨٩";
+function ar(v,d){ if(v===null||v===undefined||isNaN(v)) return "—";
+  var s=Number(v).toFixed(d===undefined?1:d);
+  var neg=s.charAt(0)==="-"; if(neg) s=s.slice(1);
+  var out=""; for(var i=0;i<s.length;i++){var c=s.charAt(i); var k=LAT.indexOf(c);
+    out += (k>=0? AR.charAt(k) : (c==="."? "٫" : c));}
+  return (neg?"−":"")+out;
+}
+function el(tag,attrs){var e=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(var k in attrs) e.setAttribute(k,attrs[k]); return e;}
+function $(id){return document.getElementById(id);}
+
+function tlBands(m,cl,h){
+  var fc=(h>0)? (343*343)/(1.8*cl*(h/1000)) : 1e9;
+  var out=[];
+  for(var i=0;i<BANDS.length;i++){
+    var f=BANDS[i];
+    var base=20*Math.log(Math.max(m,0.5)*f)/Math.LN10-47;
+    var dip=9.0*Math.exp(-(Math.pow(Math.log(f/fc)/Math.LN2,2))/(2*0.75*0.75));
+    out.push(Math.max(8,base-dip));
+  }
+  return out;
+}
+function stcOf(tl){
+  var best=null;
+  for(var s=-40;s<=40;s++){
+    var sum=0,mx=0;
+    for(var i=0;i<tl.length;i++){
+      var c=CONT[i]+s, d=Math.max(0,c-tl[i]);
+      sum+=d; if(d>mx) mx=d;
+    }
+    if(sum<=32 && mx<=8){ best=s; } else if(best!==null){ break; }
+  }
+  return (best===null)? 0 : 51+best;
+}
+function surfaceMass(layers){
+  var m=0,clSum=0,hSum=0,n=0;
+  for(var i=0;i<layers.length;i++){
+    var M=MAT[layers[i].mat]; if(!M) continue;
+    var t=layers[i].t;
+    m += M.rho*t/1000;
+    clSum += M.cl; hSum += t; n++;
+  }
+  return {m:m, cl: n? clSum/n : 2000, h: hSum};
+}
+function evalWall(layers){
+  var sm=surfaceMass(layers);
+  var tl=tlBands(sm.m,sm.cl,sm.h);
+  var stc=stcOf(tl);
+  return {m:sm.m, tl:tl, stc:stc, h:sm.h};
+}
+function requiredThk(matKey, target){
+  var lo=5, hi=600, mid;
+  for(var i=0;i<50;i++){
+    mid=(lo+hi)/2;
+    if(evalWall([{mat:matKey,t:mid}]).stc < target) lo=mid; else hi=mid;
+  }
+  return hi;
+}
+
+/* ---------- scene ---------- */
+var svg=$("svg"), gWaves=$("gWaves"), gWallG=$("gWallG"), gProps=$("gProps"), gLabels=$("gLabels");
+var badge=$("sbadge");
+function drawScene(res, layers){
+  gWallG.textContent=""; gProps.textContent=""; gLabels.textContent=""; gWaves.textContent="";
+  var wt=Math.max(12, Math.min(58, 10+res.h/300*48));
+  var wallX=205, wallEnd=wallX+wt;
+  /* floor + skirting */
+  gProps.appendChild(el("rect",{x:0,y:266,width:460,height:3,fill:"#3a4f5c"}));
+  /* wall */
+  gWallG.appendChild(el("rect",{x:wallX,y:36,width:wt,height:230,fill:"url(#gWall)",stroke:"#5b7484","stroke-width":"1"}));
+  gWallG.appendChild(el("rect",{x:wallX,y:36,width:wt,height:230,fill:"url(#hatch)",opacity:".55"}));
+  /* speaker */
+  var spX=44, spY=196;
+  gProps.appendChild(el("rect",{x:spX,y:spY,width:36,height:52,rx:"4",fill:"#1d2a34",stroke:"#5f7b8b","stroke-width":"1.4"}));
+  gProps.appendChild(el("circle",{cx:spX+18,cy:spY+18,r:"9",fill:"#0f171d",stroke:"#6aa9ff","stroke-width":"1.2"}));
+  gProps.appendChild(el("circle",{cx:spX+18,cy:spY+40,r:"6",fill:"#0f171d",stroke:"#6aa9ff","stroke-width":"1.2"}));
+  gProps.appendChild(el("rect",{x:spX+13,y:spY+52,width:"10",height:"6",fill:"#3d5361"}));
+  gProps.appendChild(el("rect",{x:spX+2,y:spY+58,width:"32",height:"4",rx:"2",fill:"#3d5361"}));
+  /* waves in the source room */
+  var cx=spX+36, cy=spY+24;
+  [16,29,42].forEach(function(r,i){
+    var c=el("circle",{cx:cx,cy:cy,r:r,fill:"none",stroke:"#6aa9ff","stroke-width":"1.6",opacity:".5"});
+    c.setAttribute("class","wv"+(i===1?" b":(i===2?" c":"")));
+    c.style.transformOrigin=cx+"px "+cy+"px";
+    gWaves.appendChild(c);
+  });
+  /* waves after the wall (weaker) */
+  [9,15].forEach(function(r){
+    gWaves.appendChild(el("circle",{cx:wallEnd+10,cy:cy,r:r,fill:"none",stroke:"#57c98b","stroke-width":"1.3",opacity:".32"}));
+  });
+  /* quiet-room furniture: table + lamp */
+  var tx=352;
+  gProps.appendChild(el("rect",{x:tx,y:236,width:"74",height:"4",rx:"2",fill:"#3d5361"}));
+  gProps.appendChild(el("rect",{x:tx+6,y:240,width:"4",height:"26",fill:"#33454f"}));
+  gProps.appendChild(el("rect",{x:tx+64,y:240,width:"4",height:"26",fill:"#33454f"}));
+  gProps.appendChild(el("rect",{x:tx+56,y:222,width:"12",height:"14",rx:"3",fill:"#3b5060",stroke:"#7d97a6","stroke-width":"1"}));
+  gProps.appendChild(el("path",{d:"M"+(tx+56)+" 222 L"+(tx+62)+" 208 L"+(tx+68)+" 222 Z",fill:"#4b6473",stroke:"#7d97a6","stroke-width":"1"}));
+  gProps.appendChild(el("circle",{cx:tx+62,cy:206,r:"3.5",fill:"#f0b429",opacity:".9"}));
+  /* labels */
+  function lab(x,y,txt,fill,size,anchor){
+    var t=el("text",{x:x,y:y,fill:fill||"#8fa3b0","font-size":size||"10","text-anchor":anchor||"middle"});
+    t.textContent=txt; gLabels.appendChild(t); return t;
+  }
+  lab(100,28,"الأوضة المصدر","#dbe9f1","10.5");
+  lab(380,28,"الأوضة التانية","#dbe9f1","10.5");
+  lab(cx,cy-52,ar(window.__src,0)+" dB","#9fc4ff","10");
+  lab(wallEnd+58,cy-24,ar(res.leak,0)+" dB","#8ff0b8","10.5");
+  /* wall dimension */
+  var dx=wallX+wt/2;
+  gLabels.appendChild(el("line",{x1:dx,y1:36,x2:dx,y2:20,stroke:"#f0b429","stroke-width":"1","stroke-dasharray":"3 3"}));
+  lab(dx,15,ar(res.h,0)+" مم","#ffd08a","10");
+  lab(wallX-6,150,"الحيطة","#8fa3b0","9.5","end");
+  /* badge */
+  badge.textContent="STC نظري "+ar(res.stc,0)+" · معمليًا ≈ "+ar(res.stc-8,0);
+}
+
+/* ---------- chart ---------- */
+function drawChart(tl, stc){
+  var ch=$("chart"); ch.textContent="";
+  var W=720,H=260, pad={l:44,r:12,t:18,b:34};
+  var iw=W-pad.l-pad.r, ih=H-pad.t-pad.b;
+  var maxY=80;
+  function X(i){return pad.l + (i+0.5)*iw/16;}
+  function Y(v){return pad.t + ih - Math.min(v,maxY)/maxY*ih;}
+  for(var g=0; g<=80; g+=20){
+    ch.appendChild(el("line",{x1:pad.l,y1:Y(g),x2:W-pad.r,y2:Y(g),stroke:"#243440","stroke-width":"1"}));
+    var t=el("text",{x:pad.l-8,y:Y(g)+3,"text-anchor":"end"}); t.textContent=ar(g,0); ch.appendChild(t);
+  }
+  var bw=iw/16*0.58;
+  for(var i=0;i<16;i++){
+    var h=Math.min(tl[i],maxY)/maxY*ih;
+    var weak = (tl[i]-CONT[i])<6;
+    ch.appendChild(el("rect",{x:X(i)-bw/2,y:pad.t+ih-h,width:bw,height:h,rx:"2",fill:weak?"#f0b429":"#57c98b",opacity:weak?".85":".65"}));
+    var lb=el("text",{x:X(i),y:H-pad.b+16,"text-anchor":"middle"}); lb.textContent=ar(BANDS[i],0); ch.appendChild(lb);
+  }
+  var pts=[];
+  for(var j=0;j<16;j++){ pts.push(X(j)+","+Y(CONT[j]+ (stc-51))); }
+  ch.appendChild(el("polyline",{points:pts.join(" "),fill:"none",stroke:"#6aa9ff","stroke-width":"1.8","stroke-dasharray":"5 4",opacity:".9"}));
+  var lg=el("text",{x:pad.l,y:12,fill:"#8fa3b0"}); lg.textContent="العزل المحسوب (dB) — الخط المتقطع: كونتور STC"; ch.appendChild(lg);
+}
+
+/* ---------- table ---------- */
+function drawTable(tl, stc){
+  var tb=$("bandsTbl").querySelector("tbody"); tb.textContent="";
+  for(var i=0;i<16;i++){
+    var tr=document.createElement("tr");
+    var c=CONT[i]+(stc-51);
+    var d=Math.max(0,c-tl[i]);
+    tr.innerHTML="<td><bdi dir=\"ltr\">"+ar(BANDS[i],0)+"</bdi></td><td>"+ar(tl[i],1)+"</td><td>"+ar(c,0)+"</td><td>"+(d>0?ar(d,1):"—")+"</td>";
+    tb.appendChild(tr);
+  }
+}
+
+/* ---------- state ---------- */
+var snd=false, actx=null;
+function beep(f,dur,vol){
+  if(!snd) return;
+  try{
+    if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+    var o=actx.createOscillator(), g=actx.createGain();
+    o.type="sine"; o.frequency.value=f;
+    g.gain.value=vol||0.05;
+    o.connect(g); g.connect(actx.destination);
+    o.start(); g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime+(dur||0.09));
+    o.stop(actx.currentTime+(dur||0.09));
+  }catch(e){}
+}
+
+function readNum(id){ var v=parseFloat($(id).value); return isNaN(v)?0:v; }
+
+function compute(){
+  var l1={mat:$("mat").value, t:readNum("thkN")};
+  var layers=[l1];
+  var m2=$("mat2").value;
+  if(m2!=="none" && readNum("thk2N")>0) layers.push({mat:m2, t:readNum("thk2N")});
+  var res=evalWall(layers);
+  var src=readNum("srcN");
+  res.leak=Math.max(0, src - res.tl[6]);
+  window.__src=src;
+  var target=readNum("targetN");
+  var need=requiredThk(l1.mat, target);
+  var weakIdx=0; for(var i=1;i<16;i++){ if((res.tl[i]-CONT[i])<(res.tl[weakIdx]-CONT[weakIdx])) weakIdx=i; }
+  var out={stc:res.stc, tl500:res.tl[6], mass:res.m, thk:res.h, leak:res.leak, need:need, target:target,
+           tl:res.tl, src:src, weak:BANDS[weakIdx], layers:layers.slice()};
+  window.__sawt=out;
+
+  $("oStc").textContent=ar(res.stc,0);
+  var lab=res.stc-8;
+  $("oStcLab").textContent="معمليًا ≈ "+ar(res.stc-9,0)+"–"+ar(res.stc-7,0)+" (معايرة طوب طيني)";
+  $("o500").innerHTML=ar(res.tl[6],1)+'<span class="u"> dB</span>';
+  $("oMass").innerHTML=ar(res.m,0)+'<span class="u"> كجم/م²</span>';
+  $("oThk").innerHTML=ar(res.h,0)+'<span class="u"> مم</span>';
+  $("oLeak").innerHTML=ar(res.leak,0)+'<span class="u"> dB</span>';
+  var needTxt = (res.stc>=target)? "واصل" : ar(need,0)+" مم";
+  $("oNeed").innerHTML = (res.stc>=target)? '<span style="font-size:.9rem">واصل للهدف</span>' : ar(need,0)+'<span class="u"> مم</span>';
+  $("oWeak").innerHTML=ar(BANDS[weakIdx],0)+'<span class="u"> هرتز</span>';
+  var st=$("oState"), note=$("note");
+  var labS=res.stc-8;
+  st.textContent = labS>=55? "عزل عالي" : (labS>=45? "عزل جيد" : (labS>=35? "متوسط":"ضعيف"));
+  st.style.color = labS>=45? "#8ff0b8" : (labS>=35? "#f0b429":"#ffb4b4");
+  badge.className = "sbadge" + (labS<35? " warn":"");
+  note.className = "note" + (labS<35? " warn":"");
+  note.textContent = (labS<35)
+    ? "العزل ضعيف: الكتلة السطحية "+ar(res.m,0)+" كجم/م² بس. محتاج "+ar(need,0)+" مم من نفس المادة للوصول لـ STC "+ar(target,0)+"."
+    : "الكتلة السطحية "+ar(res.m,0)+" كجم/م²، والعزل عند ٥٠٠ هرتز "+ar(res.tl[6],1)+" dB. أقل باند عزل هو "+ar(BANDS[weakIdx],0)+" هرتز — ده أول حاجة تتسمع.";
+  drawScene(res, layers);
+  drawChart(res.tl, res.stc);
+  drawTable(res.tl, res.stc);
+}
+
+/* ---------- wiring ---------- */
+var PRESETS={
+  brick12:{mat:"brick",thkN:120,mat2:"none",thk2N:0,targetN:50},
+  gypsum:{mat:"gypsum",thkN:12.5,mat2:"none",thk2N:0,targetN:40},
+  block20:{mat:"block",thkN:200,mat2:"none",thk2N:0,targetN:52},
+  concrete20:{mat:"concrete",thkN:200,mat2:"none",thk2N:0,targetN:60},
+  double:{mat:"brick",thkN:120,mat2:"gypsum",thk2N:12,targetN:55}
+};
+function syncPair(rangeId,numId,valId,dec){
+  var r=$(rangeId), n=$(numId), v=$(valId);
+  function set(val,from){
+    val=Math.max(parseFloat(r.min), Math.min(parseFloat(r.max), val));
+    r.value=val; n.value=val; if(v) v.textContent=ar(val,dec===undefined?0:dec);
+    compute();
+  }
+  r.addEventListener("input",function(){ set(parseFloat(r.value)); });
+  n.addEventListener("input",function(){ set(parseFloat(n.value)||0); });
+  return set;
+}
+var setThk=syncPair("thk","thkN","thkV",0);
+var setThk2=syncPair("thk2","thk2N","thk2V",0);
+var setTarget=syncPair("target","targetN","targetV",0);
+var setSrc=syncPair("src","srcN","srcV",0);
+
+$("mat").addEventListener("change",function(){ compute(); beep(520,.07,.04); });
+$("mat2").addEventListener("change",function(){ compute(); beep(560,.07,.04); });
+Array.prototype.forEach.call(document.querySelectorAll("#presets button"),function(b){
+  b.addEventListener("click",function(){
+    var p=PRESETS[b.getAttribute("data-p")]; if(!p) return;
+    Array.prototype.forEach.call(document.querySelectorAll("#presets button"),function(x){x.classList.remove("on");});
+    b.classList.add("on");
+    $("mat").value=p.mat; $("mat2").value=p.mat2;
+    $("thk").value=p.thkN; $("thkN").value=p.thkN; $("thkV").textContent=ar(p.thkN,0);
+    $("thk2").value=p.thk2N; $("thk2N").value=p.thk2N; $("thk2V").textContent=ar(p.thk2N,0);
+    $("target").value=p.targetN; $("targetN").value=p.targetN; $("targetV").textContent=ar(p.targetN,0);
+    compute(); beep(660,.1,.05);
+  });
+});
+$("sndBtn").addEventListener("click",function(){
+  snd=!snd; this.setAttribute("aria-pressed", snd?"true":"false");
+  this.textContent = snd? "الصوت: مفتوح":"الصوت: مقفول";
+  if(snd) beep(440,.1,.05);
+});
+
+document.querySelectorAll("#presets button")[0].classList.add("on");
+compute();
+})();
+</script>
+</body>
+</html>
